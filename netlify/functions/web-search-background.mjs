@@ -53,7 +53,7 @@ export default async (req) => {
           fallbacks: "default",
           output_config: { effort: "medium" },
           system: SYSTEM,
-          tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 15, user_location: { type: "approximate", country: "GB" } }],
+          tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 25, user_location: { type: "approximate", country: "GB" } }],
           messages,
         })
         .finalMessage();

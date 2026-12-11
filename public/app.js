@@ -121,11 +121,12 @@ async function runWebSearch(params, known) {
         const venues = r.results?.venues || [];
         status.textContent = `${venues.length} found`;
         out.replaceChildren(...venues.map((v) => webCard(v, params)));
+        if (r.results?.summary) out.prepend(el("article", { class: "card" }, el("h3", { text: "Research summary" }), el("p", { text: r.results.summary })));
         const kv = r.results?.known_venue_events || [];
         if (kv.length) {
           const box = el("article", { class: "card" }, el("h3", { text: "Events near your date at venues in our database" }),
             el("ul", {}, ...kv.map((e) => { const li = el("li", { text: `${e.venue}: ${e.name} (${e.date || "date?"}) ` }); if (e.url) li.append(link(e.url, "source")); return li; })));
-          out.prepend(box);
+          out.insertBefore(box, out.children[1] || null);
         }
         return;
       }
@@ -154,7 +155,7 @@ $("search").addEventListener("submit", async (ev) => {
     if (r.error) throw new Error(r.error);
     $("db-status").textContent = `${r.count} found`;
     $("db-results").replaceChildren(...r.venues.slice(0, 50).map(dbCard));
-    known = r.venues.slice(0, 15).map((v) => v.name);
+    known = [...new Set(r.venues.map((v) => v.name))].slice(0, 15);
   } catch (e) {
     $("db-status").textContent = `Search failed: ${e.message}`;
   }
