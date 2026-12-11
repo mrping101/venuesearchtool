@@ -1,0 +1,6 @@
+data/
+*.xlsx
+.env
+node_modules/
+__pycache__/
+.netlify/
