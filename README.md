@@ -20,3 +20,19 @@ python3 -I scripts/import_spreadsheet.py Massive_Master_Venue_Database.xlsx data
 
 Merges duplicate rows into one venue each (keeping each row as event history) and writes
 `data/venues.json` and `data/venues_clean.xlsx`. Data files are not committed to the repository.
+
+## Setup
+
+Netlify environment variables:
+
+- `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (Supabase: Project Settings → API Keys)
+- `ANTHROPIC_API_KEY` (for the live web search)
+
+Database: run `supabase/schema.sql`, then `supabase/002_web_searches.sql`, in the Supabase SQL Editor.
+
+## How web search works
+
+The search page calls `/api/web-search`, which records the request and starts
+`web-search-background` (a Netlify background function, up to 15 minutes). That function asks
+Claude (with web search) for venues and nearby events and stores the JSON result; the page polls
+until it's ready. Web results can be saved into the database, marked "from web, unchecked".

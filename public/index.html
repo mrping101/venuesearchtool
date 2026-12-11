@@ -1,9 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Venue Search</title></head>
-<body style="font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem">
-<h1>Venue Search</h1>
-<p>Coming soon: search venues for outdoor events, and record venue visits.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venue Search</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header><h1>Venue Search</h1></header>
+<main>
+  <form class="search" id="search">
+    <label>Area (city, town or postcode)
+      <input name="area" required placeholder="e.g. Leeds" autocomplete="off">
+    </label>
+    <label>Event type
+      <select name="type">
+        <option value="">Any</option>
+        <option value="5k">5k run</option>
+        <option value="10k">10k run</option>
+        <option value="walk">Walk</option>
+        <option value="trek">Trek / trail</option>
+        <option value="obstacle">Obstacle / muddy</option>
+      </select>
+    </label>
+    <label>Event date (optional)
+      <input type="date" name="date">
+    </label>
+    <button type="submit">Search</button>
+  </form>
+
+  <section id="db-section" hidden>
+    <h2>From our venue database <span class="status" id="db-status"></span></h2>
+    <div class="cards" id="db-results"></div>
+  </section>
+
+  <section id="web-section" hidden>
+    <h2>Suggestions from the web <span class="status" id="web-status"></span></h2>
+    <p class="status">Found by live web research and not yet checked by the team. Save the good ones to the database.</p>
+    <div class="cards" id="web-results"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
 </body>
 </html>
