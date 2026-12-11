@@ -89,3 +89,21 @@ create table venue_photos (
   caption text,
   created_at timestamptz default now()
 );
+
+-- Access: the website talks to the database only through Netlify functions using the
+-- secret (service role) key, so row level security is on with no public policies.
+alter table venues enable row level security;
+alter table venue_event_history enable row level security;
+alter table venue_nearby_events enable row level security;
+alter table venue_visits enable row level security;
+alter table venue_photos enable row level security;
+
+create index venues_city_idx on venues (lower(city));
+create index venues_postcode_idx on venues (postcode);
+create index event_history_venue_idx on venue_event_history (venue_id);
+create index visits_venue_idx on venue_visits (venue_id);
+create index photos_venue_idx on venue_photos (venue_id);
+
+-- Storage bucket for visit photos (public read so photos show on the search page).
+insert into storage.buckets (id, name, public) values ('venue-photos', 'venue-photos', true)
+on conflict (id) do nothing;
