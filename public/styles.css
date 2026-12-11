@@ -29,3 +29,19 @@ details { margin-top:.5rem; font-size:.9rem; }
 .photos img { height:110px; border-radius:6px; }
 .actions { margin-top:.75rem; }
 a { color:var(--accent); }
+header nav a { color:var(--ink); font-weight:600; text-decoration:none; }
+header nav { display:flex; gap:.5rem; align-items:center; }
+main.narrow { max-width:40rem; }
+.stack { display:grid; gap:1rem; }
+.stack label { display:flex; flex-direction:column; gap:.25rem; font-size:.9rem; color:var(--muted); margin-bottom:.75rem; }
+.stack label.inline { display:inline-flex; flex-direction:row; align-items:center; gap:.35rem; margin:0 1rem .5rem 0; color:var(--ink); }
+textarea { font:inherit; padding:.55rem .7rem; border:1px solid var(--line); border-radius:8px; }
+fieldset { border:1px solid var(--line); border-radius:8px; margin:0 0 .75rem; padding:.5rem .75rem; }
+legend { font-size:.9rem; color:var(--muted); }
+.card h2 { margin-top:0; }
+.picklist { list-style:none; padding:0; margin:0 0 .5rem; }
+.picklist li button { width:100%; text-align:left; background:#fff; color:var(--ink); border:1px solid var(--line); margin-bottom:.35rem; }
+button.linkish { background:none; border:none; color:var(--accent); padding:0; text-decoration:underline; }
+.photo-thumb { position:relative; }
+.photo-thumb input { width:110px; font-size:.75rem; padding:.2rem; margin-top:.2rem; }
+.visit-note { border-left:3px solid #bfe3d5; padding-left:.6rem; margin:.4rem 0; }

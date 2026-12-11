@@ -57,6 +57,14 @@ function dbCard(v) {
     : null;
   const photos = v.photos.length ? el("div", { class: "photos" }, ...v.photos.map((p) => el("img", { src: p.url, alt: p.caption || v.name, loading: "lazy" }))) : null;
   const notes = v.notes ? el("details", {}, el("summary", { text: "Notes" }), el("p", { text: v.notes })) : null;
+  const visits = [...v.venue_visits].sort((a, b) => String(b.visit_date).localeCompare(String(a.visit_date)));
+  const visitBox = visits.length
+    ? el("details", { open: "" }, el("summary", { text: `Visit notes (${visits.length})` }),
+        ...visits.map((x) => el("div", { class: "visit-note" },
+          el("div", { class: "status", text: [x.visit_date, x.visited_by, x.rating ? `rated ${x.rating}/5` : ""].filter(Boolean).join(" · ") }),
+          x.notes ? el("p", { text: x.notes }) : null)))
+    : null;
+  const record = el("a", { href: `/visit.html?venue=${encodeURIComponent(v.id)}`, text: "Record a visit" });
   return el("article", { class: "card" },
     el("h3", { text: v.name }),
     el("div", { class: "where", text: [v.city, v.postcode].filter(Boolean).join(", ") }),
@@ -67,7 +75,7 @@ function dbCard(v) {
       ["Terrain", v.terrain], ["Accessibility", v.accessibility], ["Parking / transport", v.parking],
       ["Nearest station", v.nearest_station], ["Hire cost", v.hire_cost],
     ]),
-    hist, notes, photos);
+    visitBox, photos, hist, notes, el("div", { class: "actions" }, record));
 }
 
 function webCard(v, params) {

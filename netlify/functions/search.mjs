@@ -20,7 +20,7 @@ export default async (req) => {
     const supabase = db();
     let q = supabase
       .from("venues")
-      .select("*, venue_event_history(event_name, year, participants), venue_visits(id, visit_date, rating), venue_photos(storage_path, caption)")
+      .select("*, venue_event_history(event_name, year, participants), venue_visits(id, visit_date, visited_by, rating, notes), venue_photos(storage_path, caption)")
       .order("name");
     if (area) {
       const a = area.replace(/[%,()]/g, " ").trim();

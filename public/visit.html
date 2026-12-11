@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record a venue visit</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header><nav><a href="/">Venue Search</a> · <strong>Record a visit</strong></nav></header>
+<main class="narrow">
+  <form id="visit" class="stack">
+    <section class="card">
+      <h2>1. Which venue?</h2>
+      <div id="picked" hidden>
+        <p><strong id="picked-name"></strong> <span class="status" id="picked-where"></span></p>
+        <button type="button" class="secondary" id="change-venue">Change venue</button>
+      </div>
+      <div id="picker">
+        <label>Search our venues
+          <input id="venue-q" placeholder="Start typing a venue name or town" autocomplete="off">
+        </label>
+        <ul class="picklist" id="venue-results"></ul>
+        <p class="status">Not listed? <button type="button" class="linkish" id="new-venue-btn">Add a new venue</button></p>
+      </div>
+      <div id="new-venue" hidden>
+        <label>New venue name <input name="u_name"></label>
+        <label>Town / city <input name="u_city"></label>
+        <label>Postcode <input name="u_postcode"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. About the visit</h2>
+      <label>Visit date <input type="date" name="visit_date" required></label>
+      <label>Visited by <input name="visited_by" required placeholder="Your name" autocomplete="name"></label>
+      <fieldset><legend>Good for</legend>
+        <label class="inline"><input type="checkbox" name="suitable_for" value="5k"> 5k</label>
+        <label class="inline"><input type="checkbox" name="suitable_for" value="10k"> 10k</label>
+        <label class="inline"><input type="checkbox" name="suitable_for" value="walk"> Walk</label>
+        <label class="inline"><input type="checkbox" name="suitable_for" value="trek"> Trek / trail</label>
+        <label class="inline"><input type="checkbox" name="suitable_for" value="obstacle"> Obstacle</label>
+        <label class="inline"><input type="checkbox" name="suitable_for" value="festival"> Festival / event village</label>
+      </fieldset>
+      <label>Overall rating
+        <select name="rating"><option value="">Not rated</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+      </label>
+      <label>Notes from the visit
+        <textarea name="notes" rows="6" placeholder="Start/finish options, route ideas, ground conditions, who you met, concerns…"></textarea>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>3. Photos</h2>
+      <label>Add photos <input type="file" id="photos" accept="image/*" multiple></label>
+      <div class="photos" id="photo-previews"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Venue details</h2>
+      <p class="status">Fill in or correct anything you found out. Current values are shown; leave a box as it is if it's still right.</p>
+      <div id="detail-fields"></div>
+    </section>
+
+    <button type="submit" id="save">Save visit</button>
+    <p class="status" id="save-status"></p>
+  </form>
+</main>
+<script src="/visit.js"></script>
+</body>
+</html>
