@@ -1,7 +1,7 @@
 // Background function (up to 15 minutes): asks Claude to research venues on the web
 // and stores the results in the web_searches table for the page to pick up.
 import Anthropic from "@anthropic-ai/sdk";
-import { db } from "./_db.mjs";
+import { store } from "./_store.mjs";
 
 const SYSTEM = `You research venues for outdoor mass-participation events in the UK (5k/10k runs, walks, treks, obstacle events) for an events agency.
 Use web search. Prefer official venue, council and event organiser pages. Never invent contact details, prices or dates: leave a field empty if you could not find it.
@@ -35,10 +35,9 @@ function parseJson(text) {
 
 export default async (req) => {
   const { id } = await req.json();
-  const supabase = db();
-  const { data: row } = await supabase.from("web_searches").select("params").eq("id", id).single();
+  const row = await store.getWebSearch(id).catch(() => null);
   if (!row) return;
-  await supabase.from("web_searches").update({ status: "running" }).eq("id", id);
+  await store.updateWebSearch(id, { status: "running" });
   try {
     const client = new Anthropic(); // reads ANTHROPIC_API_KEY
     const messages = [{ role: "user", content: prompt(row.params) }];
@@ -63,8 +62,8 @@ export default async (req) => {
     if (response.stop_reason === "refusal") throw new Error("The research request was declined");
     const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
     const results = parseJson(text);
-    await supabase.from("web_searches").update({ status: "done", results }).eq("id", id);
+    await store.updateWebSearch(id, { status: "done", results });
   } catch (e) {
-    await supabase.from("web_searches").update({ status: "error", error: String(e.message || e).slice(0, 500) }).eq("id", id);
+    await store.updateWebSearch(id, { status: "error", error: String(e.message || e).slice(0, 500) });
   }
 };

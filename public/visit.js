@@ -119,10 +119,8 @@ $("photos").addEventListener("change", async (e) => {
 
 async function uploadPhoto(p) {
   const type = p.blob.type || "image/jpeg";
-  const r = await (await fetch("/api/photo-upload", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type }) })).json();
-  if (!r.signedUrl) throw new Error(r.error || "Could not prepare photo upload");
-  const up = await fetch(r.signedUrl, { method: "PUT", headers: { "content-type": type }, body: p.blob });
-  if (!up.ok) throw new Error("A photo failed to upload");
+  const r = await (await fetch("/api/photo-upload", { method: "POST", headers: { "content-type": type }, body: p.blob })).json();
+  if (!r.path) throw new Error(r.error || "A photo failed to upload");
   return { path: r.path, caption: p.caption };
 }
 

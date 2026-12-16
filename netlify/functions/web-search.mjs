@@ -1,6 +1,6 @@
 // POST /api/web-search {area, type, date, known:[names]} -> {id}; starts a background search.
 // GET  /api/web-search?id=...                          -> {status, results, error}
-import { db, json } from "./_db.mjs";
+import { store, json } from "./_store.mjs";
 
 export default async (req) => {
   try {
@@ -13,19 +13,17 @@ export default async (req) => {
         known: (body.known || []).slice(0, 15).map((n) => String(n).slice(0, 100)),
       };
       if (!params.area) return json({ error: "area is required" }, 400);
-      const { data, error } = await db().from("web_searches").insert({ params }).select("id").single();
-      if (error) throw error;
+      const id = await store.createWebSearch(params);
       const origin = new URL(req.url).origin;
       await fetch(`${origin}/.netlify/functions/web-search-background`, {
         method: "POST",
-        body: JSON.stringify({ id: data.id }),
+        body: JSON.stringify({ id }),
       });
-      return json({ id: data.id });
+      return json({ id });
     }
     const id = new URL(req.url).searchParams.get("id");
-    const { data, error } = await db().from("web_searches").select("status, results, error").eq("id", id).single();
-    if (error) throw error;
-    return json(data);
+    const { status, results, error } = await store.getWebSearch(id);
+    return json({ status, results, error });
   } catch (e) {
     return json({ error: String(e.message || e) }, 500);
   }

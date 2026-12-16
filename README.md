@@ -36,3 +36,15 @@ The search page calls `/api/web-search`, which records the request and starts
 `web-search-background` (a Netlify background function, up to 15 minutes). That function asks
 Claude (with web search) for venues and nearby events and stores the JSON result; the page polls
 until it's ready. Web results can be saved into the database, marked "from web, unchecked".
+
+## Moving the data to SharePoint
+
+The site can store everything in SharePoint Lists instead of Supabase (`netlify/functions/_store_sharepoint.mjs`).
+
+1. An Entra ID app registration with Microsoft Graph application permission `Sites.Selected`
+   (admin consent) and write access granted to the target site.
+2. Netlify env vars: `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `SHAREPOINT_SITE_URL`.
+3. `POST /api/sharepoint {"action":"setup"}` creates the lists and the "Venue Photos" library.
+4. `POST /api/sharepoint {"action":"migrate"}` copies everything from Supabase (only into an empty Venues list).
+   `GET /api/sharepoint` shows item counts.
+5. Set `DATA_BACKEND=sharepoint` in Netlify and redeploy to switch the site over.

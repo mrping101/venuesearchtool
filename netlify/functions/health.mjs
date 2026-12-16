@@ -1,5 +1,5 @@
-// GET /api/health - reports which kind of keys are configured (never the values).
-import { json } from "./_db.mjs";
+// GET /api/health - reports which data store and keys are configured (never the values).
+import { backend, json } from "./_store.mjs";
 
 function keyKind(k) {
   if (!k) return "missing";
@@ -13,11 +13,17 @@ function keyKind(k) {
   }
   return "unrecognised format";
 }
+const set = (v) => (process.env[v] ? "set" : "missing");
 
 export default async () => json({
-  supabase_url: process.env.SUPABASE_URL ? "set" : "missing",
+  data_backend: backend,
+  supabase_url: set("SUPABASE_URL"),
   supabase_key: keyKind(process.env.SUPABASE_SECRET_KEY),
-  anthropic_key: process.env.ANTHROPIC_API_KEY ? "set" : "missing",
+  anthropic_key: set("ANTHROPIC_API_KEY"),
+  ms_tenant_id: set("MS_TENANT_ID"),
+  ms_client_id: set("MS_CLIENT_ID"),
+  ms_client_secret: set("MS_CLIENT_SECRET"),
+  sharepoint_site_url: set("SHAREPOINT_SITE_URL"),
 });
 
 export const config = { path: "/api/health" };
